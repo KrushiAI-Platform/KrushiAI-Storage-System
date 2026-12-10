@@ -1,0 +1,996 @@
+/* =========================================
+   RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background: #f3f6f4;
+
+    color: #203328;
+
+}
+
+
+/* =========================================
+   APP
+========================================= */
+
+.app {
+
+    min-height: 100vh;
+
+    display: flex;
+
+}
+
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.sidebar {
+
+    width: 260px;
+
+    min-height: 100vh;
+
+    position: fixed;
+
+    left: 0;
+    top: 0;
+
+    background:
+        linear-gradient(
+            180deg,
+            #123a24 0%,
+            #1a4a2d 100%
+        );
+
+    color: white;
+
+    padding: 28px 22px;
+
+    display: flex;
+
+    flex-direction: column;
+
+}
+
+
+/* BRAND */
+
+.brand {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+}
+
+
+.brand-icon {
+
+    width: 48px;
+    height: 48px;
+
+    border-radius: 13px;
+
+    background: #2b9b52;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 25px;
+
+}
+
+
+.brand h2 {
+
+    font-size: 21px;
+
+    margin-bottom: 3px;
+
+}
+
+
+.brand p {
+
+    color: #a9cbb5;
+
+    font-size: 11px;
+
+}
+
+
+/* DIVIDER */
+
+.sidebar-divider {
+
+    height: 1px;
+
+    background:
+        rgba(255,255,255,0.14);
+
+    margin: 30px 0;
+
+}
+
+
+/* MENU */
+
+.menu-title {
+
+    font-size: 10px;
+
+    letter-spacing: 1.4px;
+
+    color: #88ab96;
+
+    margin-bottom: 13px;
+
+}
+
+
+.menu-item {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 13px 14px;
+
+    border-radius: 10px;
+
+    font-size: 13px;
+
+    color: #bdd3c4;
+
+}
+
+
+.menu-item.active {
+
+    background:
+        rgba(255,255,255,0.11);
+
+    color: white;
+
+}
+
+
+/* SIDEBAR STATUS */
+
+.sidebar-status {
+
+    margin-top: 35px;
+
+}
+
+
+.status-heading {
+
+    color: #88ab96;
+
+    font-size: 10px;
+
+    letter-spacing: 1px;
+
+    margin-bottom: 14px;
+
+}
+
+
+.connection-status {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    color: #d5e6da;
+
+    font-size: 12px;
+
+}
+
+
+.green-dot {
+
+    width: 9px;
+    height: 9px;
+
+    border-radius: 50%;
+
+    background: #51d178;
+
+    box-shadow:
+        0 0 9px
+        rgba(81,209,120,0.7);
+
+}
+
+
+/* SIDEBAR FOOTER */
+
+.sidebar-footer {
+
+    margin-top: auto;
+
+    padding: 14px;
+
+    border-radius: 12px;
+
+    background:
+        rgba(255,255,255,0.08);
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 11px;
+
+}
+
+
+.farmer-avatar {
+
+    width: 40px;
+    height: 40px;
+
+    border-radius: 10px;
+
+    background:
+        rgba(255,255,255,0.1);
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 21px;
+
+}
+
+
+.sidebar-footer strong {
+
+    display: block;
+
+    font-size: 11px;
+
+}
+
+
+.sidebar-footer small {
+
+    color: #9ebbaa;
+
+    font-size: 9px;
+
+}
+
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.main-content {
+
+    margin-left: 260px;
+
+    width:
+        calc(100% - 260px);
+
+    padding: 32px 42px;
+
+    max-width: 1550px;
+
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.top-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 28px;
+
+}
+
+
+.top-header h1 {
+
+    color: #173c27;
+
+    font-size: 28px;
+
+    margin-bottom: 7px;
+
+}
+
+
+.top-header p {
+
+    color: #77847c;
+
+    font-size: 13px;
+
+}
+
+
+.live-badge {
+
+    padding: 9px 15px;
+
+    border-radius: 30px;
+
+    background: #e7f7eb;
+
+    color: #218542;
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+}
+
+
+.live-badge span {
+
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: #30ad56;
+
+}
+
+
+/* =========================================
+   DASHBOARD CARD
+========================================= */
+
+.dashboard-card {
+
+    background: white;
+
+    border: 1px solid #e3eae5;
+
+    border-radius: 15px;
+
+    padding: 25px;
+
+    margin-bottom: 20px;
+
+    box-shadow:
+        0 4px 16px
+        rgba(25,62,39,0.045);
+
+}
+
+
+/* =========================================
+   CARD HEADER
+========================================= */
+
+.card-header {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    margin-bottom: 22px;
+
+}
+
+
+.header-icon {
+
+    width: 43px;
+    height: 43px;
+
+    border-radius: 11px;
+
+    background: #edf7ef;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 20px;
+
+}
+
+
+.header-icon.green {
+
+    background: #e8f7ec;
+
+}
+
+
+.header-icon.blue {
+
+    background: #eaf5fc;
+
+}
+
+
+.card-header h2 {
+
+    font-size: 18px;
+
+    color: #213b2b;
+
+    margin-bottom: 4px;
+
+}
+
+
+.card-header p {
+
+    font-size: 11px;
+
+    color: #89948d;
+
+}
+
+
+/* =========================================
+   CROP SELECTION
+========================================= */
+
+.crop-selection-row {
+
+    display: flex;
+
+    gap: 12px;
+
+}
+
+
+#cropSelect {
+
+    flex: 1;
+
+    min-width: 0;
+
+    padding: 14px 15px;
+
+    border:
+        1px solid #d5dfd8;
+
+    border-radius: 10px;
+
+    background: white;
+
+    color: #26372c;
+
+    font-size: 14px;
+
+    outline: none;
+
+}
+
+
+#cropSelect:focus {
+
+    border-color: #2b9650;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(43,150,80,0.1);
+
+}
+
+
+#selectCropBtn {
+
+    border: none;
+
+    padding: 0 25px;
+
+    border-radius: 10px;
+
+    background: #248b46;
+
+    color: white;
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+
+}
+
+
+#selectCropBtn:hover {
+
+    background: #176b34;
+
+}
+
+
+#selectCropBtn:disabled {
+
+    opacity: 0.6;
+
+    cursor: not-allowed;
+
+}
+
+
+.message {
+
+    min-height: 20px;
+
+    margin-top: 12px;
+
+    color: #258443;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+}
+
+
+/* =========================================
+   SELECTED CROP
+========================================= */
+
+.selected-crop-card {
+
+    background:
+        linear-gradient(
+            135deg,
+            #edf9f0,
+            #ffffff
+        );
+
+}
+
+
+.selected-crop {
+
+    padding: 8px 0;
+
+    font-size: 29px;
+
+    font-weight: bold;
+
+    color: #19743a;
+
+}
+
+
+/* =========================================
+   THRESHOLD GRID
+========================================= */
+
+.threshold-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 15px;
+
+}
+
+
+.threshold-card {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 19px;
+
+    background: #f8faf8;
+
+    border:
+        1px solid #e4ebe6;
+
+    border-radius: 12px;
+
+}
+
+
+.threshold-symbol {
+
+    width: 46px;
+    height: 46px;
+
+    border-radius: 11px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 21px;
+
+}
+
+
+.threshold-symbol.temperature {
+
+    background: #fff0eb;
+
+}
+
+
+.threshold-symbol.humidity {
+
+    background: #eaf5ff;
+
+}
+
+
+.threshold-symbol.gas {
+
+    background: #fff8dd;
+
+}
+
+
+.threshold-card span {
+
+    display: block;
+
+    font-size: 9px;
+
+    letter-spacing: 0.7px;
+
+    color: #7e8982;
+
+    margin-bottom: 6px;
+
+}
+
+
+.threshold-card strong {
+
+    display: block;
+
+    font-size: 17px;
+
+    color: #26392c;
+
+}
+
+
+/* =========================================
+   SENSOR GRID
+========================================= */
+
+.sensor-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 15px;
+
+}
+
+
+.sensor-card {
+
+    border:
+        1px solid #e4ebe6;
+
+    border-radius: 12px;
+
+    padding: 20px;
+
+    background: #fbfcfb;
+
+}
+
+
+.sensor-card-top {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    color: #69776f;
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+}
+
+
+.sensor-icon {
+
+    width: 37px;
+    height: 37px;
+
+    border-radius: 9px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 18px;
+
+}
+
+
+.sensor-icon.temperature {
+
+    background: #fff0eb;
+
+}
+
+
+.sensor-icon.humidity {
+
+    background: #eaf5ff;
+
+}
+
+
+.sensor-icon.gas {
+
+    background: #fff8dd;
+
+}
+
+
+.sensor-value {
+
+    font-size: 31px;
+
+    font-weight: bold;
+
+    color: #1e3426;
+
+    margin-top: 17px;
+
+    margin-bottom: 6px;
+
+}
+
+
+.sensor-source {
+
+    color: #9ba49f;
+
+    font-size: 9px;
+
+    letter-spacing: 0.6px;
+
+}
+
+
+/* =========================================
+   SYSTEM STATUS
+========================================= */
+
+.system-status {
+
+    width: 100%;
+
+    padding: 20px;
+
+    border-radius: 11px;
+
+    text-align: center;
+
+    background: #f0f2f1;
+
+    color: #69746d;
+
+    font-size: 19px;
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+
+    text-align: center;
+
+    color: #8a958e;
+
+    font-size: 10px;
+
+    padding: 12px 0 5px;
+
+}
+
+
+footer span {
+
+    display: block;
+
+    margin-top: 5px;
+
+    color: #a1aaa5;
+
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .threshold-grid,
+    .sensor-grid {
+
+        grid-template-columns:
+            1fr 1fr;
+
+    }
+
+}
+
+
+@media (max-width: 800px) {
+
+    .sidebar {
+
+        width: 75px;
+
+        padding:
+            22px 12px;
+
+    }
+
+
+    .brand div:not(.brand-icon),
+    .menu-title,
+    .menu-item:not(.active),
+    .sidebar-status,
+    .sidebar-footer div:not(.farmer-avatar) {
+
+        display: none;
+
+    }
+
+
+    .main-content {
+
+        margin-left: 75px;
+
+        width:
+            calc(100% - 75px);
+
+        padding:
+            25px 20px;
+
+    }
+
+
+    .top-header h1 {
+
+        font-size: 22px;
+
+    }
+
+
+    .top-header {
+
+        align-items: flex-start;
+
+        gap: 15px;
+
+    }
+
+
+    .threshold-grid,
+    .sensor-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+
+@media (max-width: 560px) {
+
+    .main-content {
+
+        padding:
+            18px 12px;
+
+    }
+
+
+    .top-header {
+
+        flex-direction: column;
+
+    }
+
+
+    .crop-selection-row {
+
+        flex-direction: column;
+
+    }
+
+
+    #selectCropBtn {
+
+        height: 45px;
+
+    }
+
+
+    .dashboard-card {
+
+        padding: 18px;
+
+    }
+
+
+    .selected-crop {
+
+        font-size: 24px;
+
+    }
+
+}

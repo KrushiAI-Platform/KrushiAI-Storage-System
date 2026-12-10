@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Krushiai Storage Monitoring</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- ================= SIDEBAR ================= -->
+
+        <aside class="sidebar">
+
+            <div class="brand">
+
+                <div class="brand-icon">
+                    🌾
+                </div>
+
+                <div>
+                    <h2>Krushiai</h2>
+                    <p>Storage Monitoring</p>
+                </div>
+
+            </div>
+
+
+            <div class="sidebar-divider"></div>
+
+
+            <div class="menu-title">
+                MONITORING SYSTEM
+            </div>
+
+
+            <div class="menu-item active">
+                <span>📊</span>
+                Dashboard
+            </div>
+
+
+            <div class="sidebar-status">
+
+                <div class="status-heading">
+                    SYSTEM CONNECTION
+                </div>
+
+                <div class="connection-status">
+
+                    <span class="green-dot"></span>
+
+                    <span>
+                        Backend Connected
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="sidebar-footer">
+
+                <div class="farmer-avatar">
+                    👨‍🌾
+                </div>
+
+                <div>
+
+                    <strong>
+                        Smart Agriculture
+                    </strong>
+
+                    <small>
+                        Crop Protection System
+                    </small>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- ================= MAIN ================= -->
+
+        <main class="main-content">
+
+
+            <!-- HEADER -->
+
+            <header class="top-header">
+
+                <div>
+
+                    <h1>
+                        Agricultural Storage Monitoring
+                    </h1>
+
+                    <p>
+                        Real-time monitoring and protection
+                        of stored agricultural crops
+                    </p>
+
+                </div>
+
+
+                <div class="live-badge">
+
+                    <span></span>
+
+                    LIVE MONITORING
+
+                </div>
+
+            </header>
+
+
+            <!-- ================= CROP SELECTION ================= -->
+
+            <section class="dashboard-card">
+
+                <div class="card-header">
+
+                    <div class="header-icon">
+                        🌱
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            Select Stored Crop
+                        </h2>
+
+                        <p>
+                            Choose the crop currently stored
+                            in the storage facility.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="crop-selection-row">
+
+                    <select id="cropSelect">
+
+                        <option value="">
+                            Select Crop
+                        </option>
+
+                    </select>
+
+
+                    <button id="selectCropBtn">
+                        Select Crop
+                    </button>
+
+                </div>
+
+
+                <div id="message"
+                    class="message">
+                </div>
+
+            </section>
+
+
+
+            <!-- ================= SELECTED CROP ================= -->
+
+            <section class="dashboard-card selected-crop-card">
+
+                <div class="card-header">
+
+                    <div class="header-icon green">
+                        🌾
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            Selected Crop
+                        </h2>
+
+                        <p>
+                            Currently monitored crop
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div id="selectedCrop"
+                    class="selected-crop">
+
+                    No Crop Selected
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ================= THRESHOLDS ================= -->
+
+            <section class="dashboard-card">
+
+                <div class="card-header">
+
+                    <div class="header-icon">
+                        ⚙️
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            Crop Safety Thresholds
+                        </h2>
+
+                        <p>
+                            Safe operating range for the
+                            selected crop
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="threshold-grid">
+
+
+                    <!-- TEMPERATURE -->
+
+                    <div class="threshold-card">
+
+                        <div class="threshold-symbol temperature">
+                            🌡️
+                        </div>
+
+                        <div>
+
+                            <span>
+                                TEMPERATURE RANGE
+                            </span>
+
+                            <strong id="tempRange">
+                                --
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- HUMIDITY -->
+
+                    <div class="threshold-card">
+
+                        <div class="threshold-symbol humidity">
+                            💧
+                        </div>
+
+                        <div>
+
+                            <span>
+                                HUMIDITY RANGE
+                            </span>
+
+                            <strong id="humidityRange">
+                                --
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- GAS -->
+
+                    <div class="threshold-card">
+
+                        <div class="threshold-symbol gas">
+                            💨
+                        </div>
+
+                        <div>
+
+                            <span>
+                                MQ GAS LIMIT
+                            </span>
+
+                            <strong id="gasRange">
+                                --
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ================= LIVE DATA ================= -->
+
+            <section class="dashboard-card">
+
+                <div class="card-header">
+
+                    <div class="header-icon blue">
+                        📡
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            Live Sensor Data
+                        </h2>
+
+                        <p>
+                            Real-time readings from ESP32
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="sensor-grid">
+
+
+                    <!-- TEMPERATURE -->
+
+                    <div class="sensor-card">
+
+                        <div class="sensor-card-top">
+
+                            <span>
+                                TEMPERATURE
+                            </span>
+
+                            <div class="sensor-icon temperature">
+                                🌡️
+                            </div>
+
+                        </div>
+
+
+                        <div id="temperature"
+                            class="sensor-value">
+
+                            0 °C
+
+                        </div>
+
+
+                        <div class="sensor-source">
+                            DHT11 SENSOR
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- HUMIDITY -->
+
+                    <div class="sensor-card">
+
+                        <div class="sensor-card-top">
+
+                            <span>
+                                HUMIDITY
+                            </span>
+
+                            <div class="sensor-icon humidity">
+                                💧
+                            </div>
+
+                        </div>
+
+
+                        <div id="humidity"
+                            class="sensor-value">
+
+                            0 %
+
+                        </div>
+
+
+                        <div class="sensor-source">
+                            DHT11 SENSOR
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- GAS -->
+
+                    <div class="sensor-card">
+
+                        <div class="sensor-card-top">
+
+                            <span>
+                                MQ GAS LEVEL
+                            </span>
+
+                            <div class="sensor-icon gas">
+                                💨
+                            </div>
+
+                        </div>
+
+
+                        <div id="gas"
+                            class="sensor-value">
+
+                            0
+
+                        </div>
+
+
+                        <div class="sensor-source">
+                            MQ GAS SENSOR
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ================= SYSTEM STATUS ================= -->
+
+            <section class="dashboard-card">
+
+                <div class="card-header">
+
+                    <div class="header-icon">
+                        🚦
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            System Status
+                        </h2>
+
+                        <p>
+                            Current condition of the storage
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div id="systemStatus"
+                    class="system-status">
+
+                    NO CROP SELECTED
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ================= FOOTER ================= -->
+
+            <footer>
+
+                <div>
+                    Krushiai Storage Monitoring System
+                </div>
+
+                <span>
+                    ESP32 • DHT11 • MQ Gas Sensor
+                </span>
+
+            </footer>
+
+
+        </main>
+
+    </div>
+
+
+    <!-- YOUR EXISTING SCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
